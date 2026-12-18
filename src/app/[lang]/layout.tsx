@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from 'next';
+import { GoogleAnalytics } from '@next/third-parties/google';
 import { Libre_Baskerville } from 'next/font/google';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { Reveal } from '@/components/Reveal';
 import { SideNav } from '@/components/SideNav';
+import { TrackClicks } from '@/components/TrackClicks';
+import { GA_ID } from '@/lib/analytics';
 import { ThemeScript } from '@/components/ThemeScript';
 import { Splash } from '@/components/Splash';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
@@ -76,7 +79,9 @@ export default async function LangLayout({ children, params }: Props) {
         <main id="main" tabIndex={-1}>{children}</main>
         <WhatsAppButton lang={lang} t={t} />
         <Reveal />
+        <TrackClicks />
       </body>
+      {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
     </html>
   );
 }
