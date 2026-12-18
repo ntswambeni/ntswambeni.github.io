@@ -1,0 +1,143 @@
+import type { Locale } from './content';
+
+const en = {
+  meta: {
+    title: 'Felizardo Massimbe — Senior Frontend Engineer',
+    description:
+      'Lisbon-based Senior Frontend Engineer with 5+ years building accessible, well-tested web and mobile products with React, TypeScript and React Native.',
+  },
+  skip: 'Skip to content',
+  loading: 'Loading…',
+  nav: {
+    label: 'Sections',
+    home: 'Home',
+    about: 'About',
+    experience: 'Professional',
+    tools: 'Tools',
+    portfolio: 'Portfolio',
+    contacts: 'Contacts',
+  },
+  menu: { switchTo: 'Ver em português', light: 'Light mode', dark: 'Dark mode', settings: 'Language and theme', open: 'Open menu', close: 'Close menu', top: 'Back to top', logo: 'Felizardo Massimbe — back to the start' },
+  hero: {
+    hello: 'Hello!',
+    lead: ['Let’s get to know a', 'about'],
+    bit: 'BIT',
+    scroll: 'Scroll to the next section',
+  },
+  about: {
+    title: 'About',
+    iam: 'I’m',
+    available: 'Open to new opportunities',
+    ctaCv: 'Download CV',
+    ctaContact: 'Get in touch',
+    now: 'Currently',
+    workWith: 'Work with',
+    hobbies: 'Hobbies',
+    languages: 'Languages',
+  },
+  experience: { title: 'Professional experience', education: 'Education', details: 'Details', certifications: 'Certifications' },
+  tools: { title: 'Tools', intro: 'What I use day to day to design, build, test and ship.' },
+  portfolio: {
+    title: 'Portfolio',
+    intro: 'Selected products I helped build. Most are private client work, so the details live in each case study.',
+    details: 'Details',
+    prev: 'Previous project',
+    next: 'Next project',
+    goTo: 'Go to project',
+  },
+  contact: {
+    title: 'Contacts',
+    intro: 'Have a role, a project or just a question? Send me a message and I’ll get back to you.',
+    name: 'Name',
+    email: 'Email',
+    message: 'Message',
+    send: 'Send',
+    note: 'This opens your email app with the message ready to send.',
+    sending: 'Sending…',
+    sent: 'Thanks! Your message was sent. I’ll get back to you soon.',
+    error: 'Something went wrong. Please try again or email me at',
+    cell: 'Cell',
+    social: 'Social',
+    copy: 'Copy email',
+    copied: 'Copied!',
+  },
+  whatsapp: {
+    label: 'Chat on WhatsApp',
+    message: 'Hi Felizardo! I found your portfolio and would like to talk.',
+  },
+  detail: { back: 'Back', tools: 'Tools', screenshots: 'Screenshots', related: 'Part of my work at' },
+  footer: { built: 'Designed and built by' },
+};
+
+export type Dictionary = typeof en;
+
+const pt: Dictionary = {
+  meta: {
+    title: 'Felizardo Massimbe — Senior Frontend Engineer',
+    description:
+      'Senior Frontend Engineer em Lisboa, com mais de 5 anos a construir produtos web e mobile acessíveis e bem testados com React, TypeScript e React Native.',
+  },
+  skip: 'Saltar para o conteúdo',
+  loading: 'A carregar…',
+  nav: {
+    label: 'Secções',
+    home: 'Início',
+    about: 'Sobre',
+    experience: 'Profissional',
+    tools: 'Ferramentas',
+    portfolio: 'Portefólio',
+    contacts: 'Contactos',
+  },
+  menu: { switchTo: 'View in English', light: 'Modo claro', dark: 'Modo escuro', settings: 'Idioma e tema', open: 'Abrir menu', close: 'Fechar menu', top: 'Voltar ao topo', logo: 'Felizardo Massimbe — voltar ao início' },
+  hero: {
+    hello: 'Olá!',
+    lead: ['Vamos conhecer um', 'sobre'],
+    bit: 'POUCO',
+    scroll: 'Ir para a secção seguinte',
+  },
+  about: {
+    title: 'Sobre',
+    iam: 'Sou o',
+    available: 'Aberto a novas oportunidades',
+    ctaCv: 'Descarregar CV',
+    ctaContact: 'Falar comigo',
+    now: 'Atualmente',
+    workWith: 'Trabalho com',
+    hobbies: 'Hobbies',
+    languages: 'Línguas',
+  },
+  experience: { title: 'Experiência profissional', education: 'Formação', details: 'Detalhes', certifications: 'Certificações' },
+  tools: { title: 'Ferramentas', intro: 'O que uso no dia a dia para desenhar, construir, testar e entregar.' },
+  portfolio: {
+    title: 'Portefólio',
+    intro: 'Produtos que ajudei a construir. A maioria é trabalho privado para clientes, por isso os detalhes estão em cada caso.',
+    details: 'Detalhes',
+    prev: 'Projeto anterior',
+    next: 'Projeto seguinte',
+    goTo: 'Ir para o projeto',
+  },
+  contact: {
+    title: 'Contactos',
+    intro: 'Tem uma vaga, um projeto ou só uma pergunta? Envie-me uma mensagem e eu respondo.',
+    name: 'Nome',
+    email: 'Email',
+    message: 'Mensagem',
+    send: 'Enviar',
+    note: 'Abre a sua app de email com a mensagem pronta a enviar.',
+    sending: 'A enviar…',
+    sent: 'Obrigado! A sua mensagem foi enviada. Respondo em breve.',
+    error: 'Algo correu mal. Tente de novo ou escreva-me para',
+    cell: 'Telemóvel',
+    social: 'Redes',
+    copy: 'Copiar email',
+    copied: 'Copiado!',
+  },
+  whatsapp: {
+    label: 'Conversar no WhatsApp',
+    message: 'Olá Felizardo! Vi o seu portefólio e gostaria de falar consigo.',
+  },
+  detail: { back: 'Voltar', tools: 'Ferramentas', screenshots: 'Capturas de ecrã', related: 'Parte do meu trabalho na' },
+  footer: { built: 'Desenhado e desenvolvido por' },
+};
+
+export const dictionaries: Record<Locale, Dictionary> = { en, pt };
