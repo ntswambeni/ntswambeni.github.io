@@ -3,6 +3,7 @@
 import { send } from '@emailjs/browser';
 import { useState, type FormEvent } from 'react';
 import { features, profile, type Locale } from '@/data/content';
+import { track } from '@/lib/analytics';
 import type { Dictionary } from '@/data/ui';
 import { Footer } from './Footer';
 import { CopyIcon, GithubIcon, LinkedinIcon, MailIcon, PhoneIcon } from './Icons';
@@ -45,6 +46,7 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
     if (!emailjsReady) {
       const subject = `${lang === 'en' ? 'Portfolio contact from' : 'Contacto do portefólio de'} ${name}`;
       const body = `${message}\n\n— ${name} (${from})`;
+      track('contact_form_submit', { method: 'email_app' });
       window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       return;
     }
@@ -59,8 +61,11 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
       );
       setStatus('sent');
       form.reset();
+      // GA4 recommended event for a lead: mark it as a key event in GA
+      track('generate_lead', { method: 'contact_form', language: lang });
     } catch {
       setStatus('error');
+      track('contact_form_error');
     }
   };
 
@@ -68,6 +73,7 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
     try {
       await navigator.clipboard.writeText(profile.email);
       setCopied(true);
+      track('email_copy');
       setTimeout(() => setCopied(false), 2000);
     } catch {
       /* clipboard blocked: the mailto link still works */
@@ -84,13 +90,13 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
             {profile.phone && (
               <li>
                 <span className="contact__icon"><PhoneIcon /></span>
-                <span>{t.contact.cell}: <a href={`tel:${profile.phone.replace(/\s/g, '')}`}>{profile.phone}</a></span>
+                <span>{t.contact.cell}: <a href={`tel:${profile.phone.replace(/\s/g, '')}`} data-track="phone_click" data-track-location="contacts">{profile.phone}</a></span>
               </li>
             )}
             <li>
               <span className="contact__icon"><MailIcon /></span>
               <span>
-                {t.contact.email}: <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                {t.contact.email}: <a href={`mailto:${profile.email}`} data-track="email_click" data-track-location="contacts">{profile.email}</a>
               </span>
               <button type="button" className="icon-btn icon-btn--sm" onClick={copy} aria-label={t.contact.copy}>
                 <CopyIcon width={18} height={18} />
@@ -102,17 +108,17 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
           <p className="sub-title">{t.contact.social}</p>
           <ul className="social">
             <li>
-              <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+              <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" data-track="social_click" data-track-network="linkedin" data-track-location="contacts">
                 <LinkedinIcon width={26} height={26} />
               </a>
             </li>
             <li>
-              <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+              <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" data-track="social_click" data-track-network="github" data-track-location="contacts">
                 <GithubIcon width={26} height={26} />
               </a>
             </li>
             <li>
-              <a href={`mailto:${profile.email}`} aria-label="Email">
+              <a href={`mailto:${profile.email}`} aria-label="Email" data-track="email_click" data-track-location="social">
                 <MailIcon width={26} height={26} />
               </a>
             </li>
@@ -141,7 +147,7 @@ export function Contact({ lang, t }: { lang: Locale; t: Dictionary }) {
               {status === 'sent' && t.contact.sent}
               {status === 'error' && (
                 <>
-                  {t.contact.error} <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                  {t.contact.error} <a href={`mailto:${profile.email}`} data-track="email_click" data-track-location="form_error">{profile.email}</a>
                 </>
               )}
               {status === 'idle' && !emailjsReady && t.contact.note}
