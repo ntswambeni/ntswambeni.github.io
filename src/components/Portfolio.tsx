@@ -71,7 +71,7 @@ export function Portfolio({ lang, t }: { lang: Locale; t: Dictionary }) {
       <ul ref={track} className="carousel reveal" aria-label={t.portfolio.title}>
         {projects.map((p, i) => (
           <li key={p.slug} className="carousel__item" aria-label={`${i + 1} / ${projects.length}`}>
-            <Link className="project-card" href={href(lang, `/projects/${p.slug}`)}>
+            <Link className="project-card" href={href(lang, `/projects/${p.slug}`)} data-track="project_details_click" data-track-project={p.slug}>
               <span className="project-card__title">{p.title[lang]}</span>
               <span className="project-card__art" aria-hidden="true">
                 <LogoMark size={120} className="project-card__mark" />

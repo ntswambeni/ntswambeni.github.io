@@ -16,7 +16,7 @@ export function Hero({ t }: { t: Dictionary }) {
         <Wordmark text={profile.brand} />
       </h1>
 
-      <a className="scroll-hint" href="#about" aria-label={t.hero.scroll}>
+      <a className="scroll-hint" href="#about" aria-label={t.hero.scroll} data-track="scroll_hint_click">
         <span className="scroll-hint__mouse"><span /></span>
       </a>
     </section>

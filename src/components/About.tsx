@@ -29,11 +29,11 @@ export function About({ lang, t }: { lang: Locale; t: Dictionary }) {
 
           <div className="about__actions reveal">
             {profile.cv && (
-              <a className="btn btn--primary" href={`${basePath}/${profile.cv}`} download>
+              <a className="btn btn--primary" href={`${basePath}/${profile.cv}`} download data-track="cv_download" data-track-location="about">
                 <DownloadIcon width={18} height={18} /> {t.about.ctaCv}
               </a>
             )}
-            <Link className="btn btn--ghost" href={href(lang, '#contacts')}>
+            <Link className="btn btn--ghost" href={href(lang, '#contacts')} data-track="contact_cta_click" data-track-location="about">
               {t.about.ctaContact} <ArrowRightIcon width={18} height={18} />
             </Link>
           </div>

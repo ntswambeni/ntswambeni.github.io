@@ -16,7 +16,7 @@ export function Experience({ lang, t }: { lang: Locale; t: Dictionary }) {
           <ol className="jobs">
             {experience.map((job, i) => (
               <li key={job.slug} className="reveal" style={{ transitionDelay: `${i * 60}ms` }}>
-                <Link className="job-card" href={href(lang, `/experience/${job.slug}`)}>
+                <Link className="job-card" href={href(lang, `/experience/${job.slug}`)} data-track="job_details_click" data-track-job={job.slug}>
                   <span className="job-card__role">{job.role[lang]}</span>
                   <span className="job-card__period">{job.period[lang]}</span>
                   <span className="job-card__company">@{job.company}</span>
@@ -47,7 +47,7 @@ export function Experience({ lang, t }: { lang: Locale; t: Dictionary }) {
               {certifications.map((c) => (
                 <li key={c.title}>
                   {c.url ? (
-                    <a className="cert-link" href={c.url} target="_blank" rel="noreferrer">
+                    <a className="cert-link" href={c.url} target="_blank" rel="noreferrer" data-track="certification_click" data-track-certification={c.title}>
                       {c.title} <span aria-hidden="true">↗</span>
                     </a>
                   ) : (

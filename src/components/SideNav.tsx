@@ -143,6 +143,9 @@ export function SideNav({ lang, t }: { lang: Locale; t: Dictionary }) {
         href={href(lang, '#home')}
         className="corner corner--logo"
         onClick={goToSection('home')}
+        data-track="nav_click"
+        data-track-section="home"
+        data-track-source="logo"
         aria-label={t.menu.logo}
         data-hidden={onFirstScreen}
         inert={onFirstScreen}
@@ -156,6 +159,8 @@ export function SideNav({ lang, t }: { lang: Locale; t: Dictionary }) {
           href={otherHref}
           hrefLang={otherLang}
           lang={otherLang}
+          data-track="language_switch"
+          data-track-to={otherLang}
           aria-label={t.menu.switchTo}
           title={t.menu.switchTo}
           scroll={false}
@@ -167,6 +172,8 @@ export function SideNav({ lang, t }: { lang: Locale; t: Dictionary }) {
           type="button"
           className="square-btn"
           onClick={toggleTheme}
+          data-track="theme_toggle"
+          data-track-to={theme === 'dark' ? 'light' : 'dark'}
           aria-label={theme === 'dark' ? t.menu.light : t.menu.dark}
           title={theme === 'dark' ? t.menu.light : t.menu.dark}
         >
@@ -189,6 +196,7 @@ export function SideNav({ lang, t }: { lang: Locale; t: Dictionary }) {
         type="button"
         className="square-btn to-top"
         onClick={toTop}
+        data-track="back_to_top"
         aria-label={t.menu.top}
         title={t.menu.top}
         data-hidden={!showToTop}
@@ -204,6 +212,9 @@ export function SideNav({ lang, t }: { lang: Locale; t: Dictionary }) {
             <li key={id}>
               <Link
                 className="mobile-menu__item"
+                data-track="nav_click"
+                data-track-section={id}
+                data-track-source="mobile_menu"
                 href={href(lang, `#${id}`)}
                 aria-current={active === id && id !== 'home' ? 'true' : undefined}
                 onClick={(e) => {
@@ -225,6 +236,9 @@ export function SideNav({ lang, t }: { lang: Locale; t: Dictionary }) {
             <li key={id}>
               <Link
                 className="rail__item"
+                data-track="nav_click"
+                data-track-section={id}
+                data-track-source="side_rail"
                 href={href(lang, `#${id}`)}
                 onClick={goToSection(id)}
                 aria-current={active === id && id !== 'home' ? 'true' : undefined}

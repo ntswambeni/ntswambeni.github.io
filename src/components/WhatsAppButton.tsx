@@ -15,6 +15,8 @@ export function WhatsAppButton({ lang, t }: { lang: Locale; t: Dictionary }) {
   return (
     <a
       className="whatsapp"
+      data-track="whatsapp_click"
+      data-track-location="floating_button"
       href={href}
       target="_blank"
       rel="noreferrer"
