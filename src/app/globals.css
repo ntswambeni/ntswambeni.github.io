@@ -61,15 +61,6 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Section-by-section scrolling on the home page (see SnapScroll). */
-html.snap {
-  scroll-snap-type: y proximity;
-}
-@media (min-width: 900px) and (min-height: 620px) {
-  html.snap {
-    scroll-snap-type: y mandatory;
-  }
-}
 
 body {
   margin: 0;

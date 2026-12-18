@@ -19,17 +19,15 @@ const INERTIA_MS = 260;
  *   wheel touch. Scroll adds up until it passes THRESHOLD, then moves exactly
  *   one section; the rest of that gesture (trackpad inertia) is ignored.
  *   Sections taller than the screen scroll normally until their edge.
- * - Touch screens: CSS scroll snap (class `snap`), which feels natural there.
+ * - Touch screens (phones, tablets): no snapping, normal free scrolling.
  */
 export function SnapScroll() {
   useEffect(() => {
     const root = document.documentElement;
     const desktop = window.matchMedia('(pointer: fine) and (min-width: 900px) and (min-height: 620px)');
 
-    if (!desktop.matches) {
-      root.classList.add('snap');
-      return () => root.classList.remove('snap');
-    }
+    // Touch screens (phones, tablets): normal free scrolling, no section snapping.
+    if (!desktop.matches) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const sections = () => Array.from(document.querySelectorAll<HTMLElement>('main > section.panel'));
